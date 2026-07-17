@@ -1,0 +1,19 @@
+# 数据文件不提交
+data/
+logs/
+redis/
+*.db
+*.log
+
+# 敏感配置(可能含订阅 token)
+config/local.yaml
+!config/local.yaml.example
+
+# 系统
+.DS_Store
+Thumbs.db
+*.swp
+
+# IDE
+.vscode/
+.idea/

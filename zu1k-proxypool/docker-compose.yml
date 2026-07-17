@@ -1,0 +1,30 @@
+# zu1k/proxypool - 一键部署
+# 官方: https://github.com/zu1k/proxypool
+
+version: "3.8"
+
+services:
+  proxypool:
+    image: zu1k/proxypool:latest
+    container_name: zu1k-proxypool
+    restart: unless-stopped
+    ports:
+      - "12580:12580"
+      - "8080:8080"
+    volumes:
+      - ./config:/app/config
+      - ./data:/app/data
+    environment:
+      # 关键:填你自己的域名/IP,客户端连这个地址
+      # 如果用 VPS 公网就换成 VPS 地址
+      DOMAIN: localhost
+      DATABASE_URL: /app/data/proxypool.db
+      # 隧道代理账号密码(空=公开访问,注册场景留空)
+      PROXY_USER: ""
+      PROXY_PASS: ""
+    networks:
+      - proxy-net
+
+networks:
+  proxy-net:
+    driver: bridge

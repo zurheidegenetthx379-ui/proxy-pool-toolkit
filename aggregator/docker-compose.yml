@@ -1,0 +1,52 @@
+# aggregator (wzdnzd/aggregator) - 一站式代理聚合
+# 官方: https://github.com/wzdnzd/aggregator
+# 星: 6707 | 爬取+测速+订阅生成一条龙 | Python
+
+version: "3.8"
+
+services:
+  aggregator:
+    image: wzdnzd/aggregator:latest
+    container_name: aggregator
+    restart: unless-stopped
+    ports:
+      - "7890:7890"      # Web UI + API
+    volumes:
+      - ./config:/app/config
+      - ./logs:/app/logs
+      - ./output:/app/output    # 订阅和 Clash 配置文件输出
+    environment:
+      # 时区(影响定时爬取)
+      TZ: Asia/Shanghai
+      # Web UI 账号密码
+      WEB_USERNAME: admin
+      WEB_PASSWORD: aggregator
+      # 日志级别: INFO / DEBUG
+      LOG_LEVEL: INFO
+      # 工作模式: server / fetch-once / cron
+      #   server    = 常驻,带 Web UI+API+定时爬爬
+      #   fetch-once= 跑一次就停(搭配 cron job 用)
+      #   cron      = 定时模式,由外部触发 subscribe/notify
+      MODE: server
+    networks:
+      - proxy-net
+
+  # 可选:Caddy 当反向代理,给 Clash 订阅固定 URL
+  # (下载 http://your-host/v1/clash/sub 就能得到 Clash 配置)
+  caddy:
+    image: caddy:2-alpine
+    container_name: aggregator-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./output:/srv/clash:ro
+      - ./caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - aggregator
+    networks:
+      - proxy-net
+
+networks:
+  proxy-net:
+    driver: bridge

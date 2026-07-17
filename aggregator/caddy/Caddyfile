@@ -1,0 +1,26 @@
+# Caddy 反代配置(可选)
+# 给 Clash 订阅一个好看的 URL:
+#   http://your-host/v1/clash/sub
+
+:80 {
+    # 静态文件服务(由 aggregator 输出)
+    root * /srv/clash
+    file_server
+
+    # 方便人看的 URL(/clash 下载 clash 配置)
+    handle_path /clash {
+        header Content-Type "text/yaml"
+        header Content-Disposition "attachment; filename=clash.yaml"
+        rewrite * /clash.yaml
+        file_server
+    }
+    handle_path /surge {
+        header Content-Type "text/plain"
+        rewrite * /surge.conf
+        file_server
+    }
+
+    # 让客户端能当订阅更新
+    header /clash.yaml Cache-Control "no-cache"
+    header /surge.conf Cache-Control "no-cache"
+}

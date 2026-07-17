@@ -1,0 +1,88 @@
+# aggregator 主配置 - config.yaml
+# 它功能强大但配置项多,这里给最简版本
+
+base:
+  # 工作目录
+  workspace: /app
+  # 日志
+  log_level: INFO
+
+# 定时器(分钟)
+timer:
+  # 爬取周期
+  fetch: 60
+  # 健康检查(延迟测速)
+  healthcheck: 30
+  # 公开源爬取(公开免费代理)
+  crawl: 600
+
+# 爬取源
+# aggregator 内置很多公开源(机场/TG/网页)
+# 你也可以放机场订阅:
+subscriptions:
+  # ====== 贴你的机场 ======
+  # 格式:
+  #   - name: 你的机场名
+  #     url: https://airport.com/sub?token=xxx
+  #     type: clash                    # clash/v2ray/subscribe/raw
+
+  # 示例(假 URL):
+  #   - name: 美国代理
+  #     url: https://us-airport.com/api/sub?token=xxx
+  #     type: clash
+  #   - name: 日本代理
+  #     url: https://jp-airport.com/sub
+  #     type: clash
+
+# 公开代理爬取(可选,关闭 = 只靠机场)
+# 注意:免费代理质量差(高延迟/GPT必封),不推荐开
+crawl:
+  enabled: false
+  # 公开源列表(注释即关)
+  # provider:                           # 免费公开源
+    # - provider_webshare              # Webshare 公开
+    # - provider_proxy_list             # proxy-list.download
+    # - provider_geonode                # Geonode 公开
+    # - provider_spys                   # spys 公开
+    # ...(太长了不写了,开了会卡)
+
+# 过滤
+filter:
+  # 只保留名字含以下关键词的
+  include: []
+    # - "美国"
+    # - "日本"
+  # 排除
+  exclude:
+    - "倍率"
+    - "过期"
+    - "剩余"
+
+# 输出
+output:
+  clash:
+    # Clash 配置文件生成到 /app/output/clash.yaml
+    path: /app/output/clash.yaml
+  surge:
+    path: /app/output/surge.conf
+  v2ray:
+    path: /app/output/v2ray.txt
+  server_list:
+    # JSON 给外部程序调用
+    path: /app/output/servers.json
+
+# API/Web
+server:
+  host: 0.0.0.0
+  port: 7890
+  # 基础路径
+  base_path: /
+
+# 测速
+speedtest:
+  url: https://www.gstatic.com/generate_204
+  timeout_ms: 5000
+  # 每批测的节点数
+  batch_size: 10
+  # 按延迟排序
+  sort_by_latency: true

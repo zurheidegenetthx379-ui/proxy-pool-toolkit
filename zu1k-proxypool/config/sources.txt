@@ -1,0 +1,14 @@
+# zu1k/proxypool 订阅源列表
+# 一行一个订阅 URL,支持机场订阅/Clash子/Surge/SS/SSR/VMess/Trojan
+# 注释行前加 #,空行自动忽略
+
+# ============================
+# 把你的机场订阅 URL 粘贴在这下面
+# ============================
+
+# 示例(假 URL,换成你自己的机场):
+# https://your-airport.com/sub?token=xxxx&flag=clash
+# https://dy.xxx.xyz/api/v1/client/subscribe?token=your-token
+
+# 第二个机场(备用,机场一挂了自动切)
+# https://another-airport.com/api/sub?token=yourtoken

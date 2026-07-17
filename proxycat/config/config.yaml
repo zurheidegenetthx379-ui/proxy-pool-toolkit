@@ -1,0 +1,68 @@
+# ProxyCat 主配置 - config.yaml
+# 中文界面,门槛低,项目自己说的
+
+server:
+  host: "0.0.0.0"
+  port: 8080
+  # 隧道代理(客户端连这个地址,后端自动调节点)
+  tunnel:
+    enabled: true
+    # 身份验证(空=公开访问)
+    username: ""
+    password: ""
+    # 协议:http 或 socks5
+    protocol: http
+
+# Web UI
+web:
+  host: "0.0.0.0"
+  port: 8081
+  # 登录
+  username: admin
+  password: proxyadmin
+  # 主题
+  theme: dark
+
+# 订阅源 - 支持机场 URL / Clash / V2Ray / Surge / 原始 list
+subscriptions:
+  # ====== 把你的机场贴上 ======
+  # 格式:
+  #   - name: 机场一号
+  #     url: https://airport1.com/sub?token=xxx
+  #     type: clash                    # clash/auto/surge/v2ray/subscribe/nodelist
+
+  # 示例(假 URL,换成你自己的):
+  #   - name: 美国机场
+  #     url: https://us-airport.com/api/v1/client/subscribe?token=abc
+  #     type: auto
+  #   - name: 日本机场
+  #     url: https://jp-airport.xyz/sub?token=xxx
+  #     type: auto
+
+# 节点调度策略
+scheduler:
+  # 最低可用节点数
+  min_nodes: 3
+  # 负载均衡模式: round_robin/random/least_ping
+  mode: least_ping
+  # 自动剔除延迟 > 阈值的节点 (ms)
+  max_latency: 5000
+  # 节点健康检查周期(秒)
+  health_check_interval: 60
+
+# 高级:节点过滤
+filter:
+  # 保留名字含以下关键词的节点
+  include: []
+    # - "美国"
+  # 排除含以下关键词的节点
+  exclude:
+    - "倍率"
+    - "测试"
+    - "过期"
+
+# 日志
+logging:
+  level: info
+  file: /app/logs/proxycat.log
+  max_size_mb: 100

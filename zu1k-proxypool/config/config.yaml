@@ -1,0 +1,50 @@
+# zu1k/proxypool 配置 - config.yaml
+# 文档: https://github.com/zu1k/proxypool/wiki/introduction
+
+domain: localhost
+
+# 数据库
+database_url: data/proxypool.db
+
+# 定时爬取/测速周期(毫秒)
+cron: 5000
+request_timeout: 5000
+
+# 健康检查:每个节点测延迟
+health_check:
+  url: https://www.gstatic.com/generate_204
+  cron: 300        # 每300毫秒一次
+  concurrency: 50  # 并发检测数
+
+# 订阅源 - 支持订阅URL和本地文件
+source_files:
+  - config/sources.txt
+  - config/local.yaml
+
+# 公开代理爬取源(可选,false=关闭,纯机场模式)
+cron_enabled: true
+cron_url:
+
+# 输出
+output_path: data
+
+# Web 路径前缀
+base_path: /
+
+# Node Provider 读取路径(让客户端能拿到订阅)
+provider:
+  # Provider 输出路径,跟 Web 路径对应
+  output: data
+
+# 节点过滤规则
+filters:
+  # 只保留名字含以下关键词的节点(可选,空即不过滤)
+    include: []
+    # 排除含以下关键词的节点
+    exclude:
+        - "倍率"
+        - "过期"
+        - "剩余流量"
+
+# 线程
+thread: 500

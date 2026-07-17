@@ -1,0 +1,46 @@
+# ProxyCat - 隧道代理池中间件
+# 官方: https://github.com/honmashironeko/ProxyCat
+
+version: "3.8"
+
+services:
+  proxycat:
+    image: proxycat/proxycat:latest
+    container_name: proxycat
+    restart: unless-stopped
+    ports:
+      - "8080:8080"      # 隧道入口 + Web UI
+      - "8081:8081"      # 管理面板(可选暴露)
+    volumes:
+      - ./config:/app/config
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      # Web UI 登录
+      ADMIN_USER: admin
+      ADMIN_PASS: proxyadmin
+      # 隧道代理端口(客户端连这个)
+      TUNNEL_PORT: "8080"
+      # 数据库路径
+      DB_PATH: /app/data/proxycat.db
+      # 订阅刷新间隔(分钟)
+      SUB_REFRESH_INTERVAL: "30"
+      # 测速周期(分钟)
+      SPEED_TEST_INTERVAL: "60"
+    networks:
+      - proxy-net
+
+  # 可选:Redis 做节点缓存,重启不断线
+  redis:
+    image: redis:7-alpine
+    container_name: proxycat-redis
+    restart: unless-stopped
+    volumes:
+      - ./redis:/data
+    command: redis-server --appendonly yes
+    networks:
+      - proxy-net
+
+networks:
+  proxy-net:
+    driver: bridge

@@ -1,0 +1,18 @@
+# ProxyCat - 另一种订阅格式(纯列表)
+# 一个文件一个机场,ProxyCat 会自动加载
+# 文件名随意,支持 .txt / .yaml / .yml 机场订阅
+
+# my-airports.txt 写法:
+# ====================
+# 做法A:保留原订阅URL(ProxyCat 自动拉)
+# 在 list of urls 里写:
+https://airport1.com/api/sub?token=xxx
+https://airport2.com/sub?token=yyy
+
+# 做法B:子列表(去 Clash 节点的 name/server/port,自动转回来)
+# 这个用于你有 raw 节点列表时,直接粘贴
+
+# ====================
+# 你的机场:
+https://paste placeholder 1
+https://paste placeholder 2

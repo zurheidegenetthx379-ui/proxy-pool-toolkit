@@ -1,0 +1,15 @@
+# zu1k/proxypool 本地节点配置 - local.yaml
+# 格式:Clash Proxy YAML,可以直接手填节点(没有机场时测试用)
+#
+# 使用以下 gist 把订阅转成 local.yaml:
+# https://github.com/tindy2013/subconverter/blob/master/README-cn.md
+
+proxies:
+  # 示例 - 删掉改你自己的机场节点
+  # - name: "测试节点"
+  #   type: ss
+  #   server: 1.2.3.4
+  #   port: 443
+  #   cipher: chacha20-ietf-poly1305
+  #   password: yourpassword
+  #   udp: true
